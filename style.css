@@ -1,0 +1,144 @@
+.tg-overlay-layer {
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 14px 168px;
+  transition: opacity 0.28s ease, transform 0.34s var(--spring-ios);
+  transform: scale(0.96);
+}
+
+.tg-overlay-layer.is-open {
+  transform: scale(1);
+}
+
+.tg-overlay-layer.is-in-mode {
+  align-items: flex-start;
+}
+
+.tg-overlay-layer.is-in-mode .lifted-msg-wrap {
+  align-items: flex-start;
+  padding-right: 0;
+  padding-left: 2px;
+}
+
+.tg-overlay-layer.is-in-mode .tg-context-menu {
+  transform-origin: left top;
+}
+
+.tg-overlay-layer.is-in-mode .tg-reaction-bar-wrap {
+  margin-left: 6px;
+}
+
+.tg-blur-backdrop {
+  transition: opacity 0.28s ease;
+}
+
+.lifted-msg-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-right: 2px;
+}
+
+.lifted-msg-wrap .tg-bubble {
+  max-width: 82%;
+  box-shadow: 0 14px 36px rgba(18, 42, 24, 0.2), 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.lifted-msg-wrap .tg-metaball-path {
+  filter: drop-shadow(0 0 2px rgba(79, 166, 75, 0.32));
+}
+
+.tg-reaction-bar-wrap {
+  align-self: flex-start;
+  margin-left: 24px;
+  transition: transform 0.34s var(--spring-ios), opacity 0.24s ease;
+}
+
+.tg-rxn-tail-lg {
+  left: 42px;
+}
+
+.tg-rxn-tail-sm {
+  left: 36px;
+}
+
+.tg-context-menu {
+  transition: transform 0.36s var(--spring-ios), opacity 0.24s ease;
+}
+
+.tg-overlay-layer:not(.is-open) .tg-reaction-bar-wrap {
+  transform: translateY(14px) scale(0.84);
+  opacity: 0;
+}
+
+.tg-overlay-layer:not(.is-open) .tg-context-menu {
+  transform: translateY(-10px) scale(0.92);
+  opacity: 0;
+}
+
+.tg-chat-body {
+  transition: padding-bottom 0.32s var(--ease-ios);
+}
+
+.tg-msg-row {
+  cursor: pointer;
+}
+
+.tg-msg-row.is-new {
+  transition: opacity 0.3s ease, transform 0.44s var(--spring-ios);
+}
+
+.tg-composer-reply-title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tg-quote-author {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Subtle celebratory bud sparkles around emerging droplet */
+.mb-sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 4;
+  left: 72px;
+  top: 12px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.tg-composer-input.is-hidden-for-wave::placeholder {
+  opacity: 0;
+}
+
+/* Floating inspector tooltip when tapping a budded sub-reaction droplet */
+.mb-tooltip {
+  position: absolute;
+  z-index: 70;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #111815;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -4px) scale(0.92);
+  transition: opacity 0.18s ease, transform 0.24s var(--spring-ios);
+}
+
+.mb-tooltip.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -10px) scale(1);
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Reply &amp; React on Reactions — Telegram iOS Concept</title>
+    <link rel="stylesheet" href="assets/tg-ios.css" />
+    <link rel="stylesheet" href="assets/studio-stage.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="tg-screen" data-theme="light" id="tg-screen">
+      <div class="tg-wallpaper"></div>
+
+      <div id="tg-statusbar-slot"></div>
+      <div id="tg-header-slot"></div>
+
+      <section class="tg-chat-body" id="tg-chat-body"></section>
+
+      <div id="tg-composer-slot"></div>
+      <div class="tg-home-indicator"></div>
+
+      <!-- Full-screen Liquid Glass blur overlay -->
+      <div class="tg-blur-backdrop" id="rxn-backdrop"></div>
+      <div class="tg-overlay-layer" id="rxn-overlay">
+        <div id="rxn-bar-slot"></div>
+        <div class="lifted-msg-wrap" id="lifted-msg-wrap"></div>
+        <div class="tg-context-menu tg-glass-menu" id="rxn-context-menu">
+          <div class="tg-context-header" id="rxn-menu-header"></div>
+          <button class="tg-context-item" type="button" id="ctx-reply-btn"></button>
+          <button class="tg-context-item" type="button" id="ctx-copy-btn"></button>
+          <div class="tg-context-sep"></div>
+          <button class="tg-context-item is-danger" type="button" id="ctx-remove-btn"></button>
+        </div>
+      </div>
+
+      <!-- Floating native tooltip when inspecting a budded sub-reaction droplet -->
+      <div class="mb-tooltip tg-glass-menu" id="mb-tooltip" role="status" aria-live="polite"></div>
+    </main>
+
+    <div class="interactive-hint">Click/hold a reaction pill to react to it or reply directly · Tap any message to react</div>
+
+    <script src="assets/tg-ios.js"></script>
+    <script src="assets/studio-stage.js"></script>
+    <script src="app.js"></script>
+    <script>
+      if (new URLSearchParams(window.location.search).get("studio") === "1") {
+        const s = document.createElement("script");
+        s.src = "choreography.js";
+        document.body.appendChild(s);
+      }
+    </script>
+  </body>
+</html>

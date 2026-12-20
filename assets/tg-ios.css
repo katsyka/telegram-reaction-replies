@@ -1,0 +1,1193 @@
+/* Telegram iOS 26 (Liquid Glass) — Matched to real t.me/designers iOS references */
+
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --font-ios: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
+  --spring-ios: cubic-bezier(0.22, 1.15, 0.36, 1);
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+  --tg-blue: #007aff;
+  --tg-screen-w: 393px;
+  --tg-screen-h: 852px;
+  --tg-screen-r: 54px;
+}
+
+/* ---------- Light Theme (Authentic iOS 26 Default — matches d315-chat.png) ---------- */
+.tg-screen[data-theme="light"],
+.tg-screen:not([data-theme="dark"]) {
+  --tg-bg: #8eb87c;
+  --tg-wallpaper:
+    radial-gradient(68% 46% at 14% 20%, #dfe79b 0%, rgba(223, 231, 155, 0) 70%),
+    radial-gradient(62% 52% at 86% 18%, #6fb07c 0%, rgba(111, 176, 124, 0) 72%),
+    radial-gradient(70% 48% at 22% 86%, #66a674 0%, rgba(102, 166, 116, 0) 74%),
+    radial-gradient(68% 48% at 84% 82%, #dbe598 0%, rgba(219, 229, 152, 0) 70%),
+    linear-gradient(155deg, #98c383 0%, #7bb37d 52%, #9ac384 100%);
+  --tg-text: #000000;
+  --tg-text-secondary: #5f666c;
+  --tg-text-muted: #7a8187;
+  --tg-accent: #007aff;
+  --tg-accent-online: #5f666c;
+  --tg-glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.36) 52%, rgba(255, 255, 255, 0.48) 100%);
+  --tg-glass-menu-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.54) 100%);
+  --tg-glass-border: rgba(255, 255, 255, 0.68);
+  --tg-glass-specular:
+    inset 0 1.2px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 1.2px rgba(255, 255, 255, 0.48),
+    inset 1px 0 1px rgba(255, 255, 255, 0.55),
+    inset -1px 0 1px rgba(255, 255, 255, 0.4);
+  --tg-glass-shadow: 0 6px 22px rgba(18, 42, 24, 0.12), 0 1px 2px rgba(0, 0, 0, 0.05);
+  --tg-in-bg: #ffffff;
+  --tg-in-text: #000000;
+  --tg-in-time: #8e959b;
+  --tg-out-bg: #e2ffc7;
+  --tg-out-solid: #e2ffc7;
+  --tg-out-text: #000000;
+  --tg-out-time: #4fa64b;
+  --tg-date-bg: rgba(58, 108, 66, 0.56);
+  --tg-date-text: #ffffff;
+  --tg-rxn-in-bg: rgba(0, 122, 255, 0.12);
+  --tg-rxn-out-bg: rgba(79, 166, 75, 0.18);
+  --tg-rxn-text: #1c2420;
+  --tg-quote-out-bar: #4fa64b;
+  --tg-quote-out-bg: rgba(79, 166, 75, 0.14);
+  --tg-quote-in-bar: #007aff;
+  --tg-quote-in-bg: rgba(0, 122, 255, 0.1);
+  --tg-divider: rgba(0, 0, 0, 0.08);
+  --tg-home-indicator: rgba(0, 0, 0, 0.85);
+  --tg-status-fg: #000000;
+  --tg-placeholder: rgba(0, 0, 0, 0.42);
+  --tg-icon-fg: #1a1a1a;
+}
+
+/* ---------- Dark Theme (Native iOS) ---------- */
+.tg-screen[data-theme="dark"] {
+  --tg-bg: #0b111d;
+  --tg-wallpaper: radial-gradient(110% 80% at 20% 10%, #17263f 0%, #0d1525 52%, #080d17 100%);
+  --tg-text: #ffffff;
+  --tg-text-secondary: rgba(235, 241, 250, 0.56);
+  --tg-text-muted: rgba(235, 241, 250, 0.44);
+  --tg-accent: #0a84ff;
+  --tg-accent-online: #5ab0ff;
+  --tg-glass-bg: linear-gradient(180deg, rgba(40, 44, 54, 0.68) 0%, rgba(28, 31, 40, 0.52) 100%);
+  --tg-glass-menu-bg: linear-gradient(180deg, rgba(42, 44, 50, 0.82) 0%, rgba(30, 32, 38, 0.72) 100%);
+  --tg-glass-border: rgba(255, 255, 255, 0.16);
+  --tg-glass-specular:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -0.5px 0 rgba(255, 255, 255, 0.08);
+  --tg-glass-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+  --tg-in-bg: #1c1c1e;
+  --tg-in-text: #ffffff;
+  --tg-in-time: rgba(235, 235, 245, 0.48);
+  --tg-out-bg: #2b5278;
+  --tg-out-solid: #2b5278;
+  --tg-out-text: #ffffff;
+  --tg-out-time: rgba(255, 255, 255, 0.65);
+  --tg-date-bg: rgba(12, 18, 30, 0.52);
+  --tg-date-text: #ffffff;
+  --tg-rxn-in-bg: rgba(255, 255, 255, 0.1);
+  --tg-rxn-out-bg: rgba(255, 255, 255, 0.14);
+  --tg-rxn-text: #f0f5ff;
+  --tg-quote-out-bar: #6eb5ff;
+  --tg-quote-out-bg: rgba(255, 255, 255, 0.1);
+  --tg-quote-in-bar: #0a84ff;
+  --tg-quote-in-bg: rgba(10, 132, 255, 0.14);
+  --tg-divider: rgba(255, 255, 255, 0.1);
+  --tg-home-indicator: rgba(255, 255, 255, 0.88);
+  --tg-status-fg: #ffffff;
+  --tg-placeholder: rgba(235, 235, 245, 0.42);
+  --tg-icon-fg: #ffffff;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tg-screen {
+  position: relative;
+  width: var(--tg-screen-w);
+  height: var(--tg-screen-h);
+  border-radius: var(--tg-screen-r);
+  overflow: hidden;
+  background: var(--tg-bg);
+  font-family: var(--font-ios);
+  color: var(--tg-text);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+/* Authentic Telegram Doodle Wallpaper Layer (fuller line art matching d315-chat.png) */
+.tg-wallpaper {
+  position: absolute;
+  inset: 0;
+  background: var(--tg-wallpaper);
+  z-index: 0;
+}
+
+.tg-wallpaper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23235632' stroke-width='1.55' stroke-linecap='round' stroke-linejoin='round' opacity='0.145'%3E%3Cpath d='M16 32l24-10-8 25-5-9-11-6z'/%3E%3Cpath d='M16 32l17 6'/%3E%3Cpath d='M78 24c0-7 8-12 15-8 4-7 16-6 18 3 6 1 9 6 8 12-1 5-6 8-12 8H85c-5 0-8-4-7-10z'/%3E%3Ccircle cx='158' cy='28' r='12'/%3E%3Cpath d='M153 26c1-2 3-2 4 0M160 26c1-2 3-2 4 0M153 32c3 3 7 3 10 0'/%3E%3Cpath d='M26 98c-1-10 10-16 18-10 5-8 18-6 20 5 5 3 4 12-3 15l-17 10-17-10c-4-2-2-7-1-10z'/%3E%3Cpath d='M104 82l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z'/%3E%3Cpath d='M152 84h24v18c0 5-4 9-9 9h-6c-5 0-9-4-9-9V84z'/%3E%3Cpath d='M176 89h5c3 0 5 2 5 5s-2 5-5 5h-5'/%3E%3Cpath d='M158 78c0-3 2-4 2-6M166 78c0-3 2-4 2-6'/%3E%3Crect x='24' y='152' width='28' height='20' rx='5'/%3E%3Cpath d='M24 157l14 9 14-9'/%3E%3Cpath d='M90 158c0-8 11-12 16-4 5-8 16-4 16 4 0 10-16 18-16 18s-16-8-16-18z'/%3E%3Cpath d='M154 148c10-6 20-2 24 8-5 2-9 2-13 0-3 6-8 12-12 20'/%3E%3Cpath d='M160 176l12-4'/%3E%3Ccircle cx='58' cy='62' r='4'/%3E%3Cpath d='M132 52c4-2 8 1 8 5v10'/%3E%3Ccircle cx='129' cy='68' r='3.5'/%3E%3Cpath d='M68 126l8-6 8 6-3 10H71z'/%3E%3Ccircle cx='186' cy='132' r='2.5' fill='%23235632' stroke='none'/%3E%3Ccircle cx='16' cy='128' r='2.2' fill='%23235632' stroke='none'/%3E%3Ccircle cx='138' cy='178' r='2.2' fill='%23235632' stroke='none'/%3E%3Ccircle cx='106' cy='130' r='2' fill='%23235632' stroke='none'/%3E%3Ccircle cx='18' cy='68' r='2' fill='%23235632' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 210px 210px;
+}
+
+.tg-screen[data-theme="dark"] .tg-wallpaper::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%238db7ff' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round' opacity='0.065'%3E%3Cpath d='M18 24l18-7-6 19-4-7-8-5z'/%3E%3Ccircle cx='96' cy='28' r='8'/%3E%3Cpath d='M26 98c0-6 8-9 12-4 4-5 12-2 12 4 0 7-12 13-12 13s-12-6-12-13z'/%3E%3Cpath d='M92 86l3 7 7 1-5 5 1 7-6-3.5-6 3.5 1-7-5-5 7-1z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 150px 150px;
+}
+
+/* ---------- True iOS 26 Liquid Glass Primitive ---------- */
+.tg-glass {
+  background: var(--tg-glass-bg);
+  backdrop-filter: blur(22px) saturate(185%) brightness(1.06);
+  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.06);
+  border: 0.75px solid var(--tg-glass-border);
+  box-shadow: var(--tg-glass-specular), var(--tg-glass-shadow);
+}
+
+.tg-glass-menu {
+  background: var(--tg-glass-menu-bg);
+  backdrop-filter: blur(28px) saturate(190%) brightness(1.08);
+  -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(1.08);
+  border: 0.75px solid var(--tg-glass-border);
+  box-shadow: var(--tg-glass-specular), 0 18px 44px rgba(16, 36, 20, 0.16), 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- iOS Status Bar & Dynamic Island ---------- */
+.tg-statusbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  padding: 17px 26px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--tg-status-fg);
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.tg-status-time {
+  width: 54px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.tg-dynamic-island {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 124px;
+  height: 36px;
+  border-radius: 20px;
+  background: #000000;
+  z-index: 42;
+}
+
+.tg-dynamic-island::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%, #263a66 0%, #0b1021 55%, #05070e 100%);
+}
+
+.tg-status-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- Floating Liquid Glass Chat Header (matches d315-header.png / d299) ---------- */
+.tg-header {
+  position: absolute;
+  top: 56px;
+  left: 12px;
+  right: 12px;
+  height: 44px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  z-index: 30;
+}
+
+.tg-header-back {
+  justify-self: start;
+  height: 40px;
+  min-width: 40px;
+  padding: 0 9px 0 8px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--tg-icon-fg);
+  cursor: pointer;
+}
+
+.tg-header-back svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.tg-unread-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #000000;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.tg-screen[data-theme="dark"] .tg-unread-badge {
+  background: #ffffff;
+  color: #000000;
+}
+
+.tg-header-center {
+  justify-self: center;
+  height: 42px;
+  padding: 0 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+.tg-header-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--tg-text);
+}
+
+.tg-header-status {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--tg-accent-online);
+  margin-top: 1px;
+  letter-spacing: -0.01em;
+}
+
+.tg-header-avatar {
+  justify-self: end;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+.tg-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+}
+
+/* ---------- Chat Body & Pixel-Accurate Bubbles (matches d315-chat.png) ---------- */
+.tg-chat-body {
+  position: absolute;
+  inset: 0;
+  padding: 112px 10px 84px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 5px;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.tg-date-pill {
+  align-self: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--tg-date-bg);
+  color: var(--tg-date-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 4px 0 6px;
+}
+
+.tg-msg-row {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  position: relative;
+  will-change: transform, opacity;
+}
+
+.tg-msg-row.is-in {
+  align-items: flex-start;
+  padding-left: 6px;
+}
+
+.tg-msg-row.is-out {
+  align-items: flex-end;
+  padding-right: 6px;
+}
+
+.tg-bubble {
+  position: relative;
+  max-width: 80%;
+  padding: 7px 11px 7px 12px;
+  border-radius: 17px;
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: -0.018em;
+  word-wrap: break-word;
+  box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.08);
+}
+
+.tg-msg-row.is-in .tg-bubble {
+  background: var(--tg-in-bg);
+  color: var(--tg-in-text);
+}
+
+.tg-msg-row.is-in.has-tail .tg-bubble {
+  border-bottom-left-radius: 5px;
+}
+
+.tg-msg-row.is-out .tg-bubble {
+  background: var(--tg-out-bg);
+  color: var(--tg-out-text);
+}
+
+.tg-msg-row.is-out.has-tail .tg-bubble {
+  border-bottom-right-radius: 5px;
+}
+
+/* Smooth outward sweeping Telegram iOS tail (matches d315-chat.png) */
+.tg-tail {
+  position: absolute;
+  bottom: 0;
+  width: 9px;
+  height: 15px;
+  pointer-events: none;
+}
+
+.tg-msg-row.is-in .tg-tail {
+  left: -5.5px;
+  color: var(--tg-in-bg);
+}
+
+.tg-msg-row.is-out .tg-tail {
+  right: -5.5px;
+  color: var(--tg-out-solid);
+  transform: scaleX(-1);
+}
+
+.tg-msg-text {
+  display: inline;
+}
+
+.tg-msg-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  float: right;
+  margin: 6px -1px -2px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.tg-msg-row.is-in .tg-msg-meta {
+  color: var(--tg-in-time);
+}
+
+.tg-msg-row.is-out .tg-msg-meta {
+  color: var(--tg-out-time);
+}
+
+.tg-msg-meta svg {
+  width: 15px;
+  height: 11px;
+}
+
+/* Bottom footer row INSIDE bubble when reactions are present (matches d297 5.84s) */
+.tg-bubble-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.tg-bubble-footer .tg-msg-meta {
+  float: none;
+  margin: 0 0 2px 0;
+  flex-shrink: 0;
+}
+
+/* Apple iOS Emoji PNG helper */
+.tg-emoji {
+  display: inline-block;
+  vertical-align: middle;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  flex-shrink: 0;
+}
+
+/* Reaction Pills INSIDE bubble */
+.tg-reactions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tg-reaction {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 6px 0 7px;
+  border-radius: 999px;
+  background: var(--tg-rxn-in-bg);
+  color: var(--tg-rxn-text);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  will-change: transform;
+  transition: transform 0.16s var(--spring-ios);
+}
+
+.tg-msg-row.is-out .tg-reaction {
+  background: var(--tg-rxn-out-bg);
+}
+
+/* 08 · Liquid Glass Metaball Reaction Pill */
+.tg-metaball-rxn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+}
+
+.tg-metaball-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 28px;
+  width: 92px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.tg-metaball-content {
+  position: relative;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  z-index: 2;
+}
+
+.tg-metaball-base {
+  width: 52px;
+  height: 28px;
+  padding: 0 6px 0 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.tg-metaball-sub {
+  position: absolute;
+  top: 5px;
+  left: 65px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.tg-rxn-avatar {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.tg-rxn-count {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding-right: 2px;
+}
+
+/* Authentic Reply Quote Block inside bubble (matches d299 10.44s) */
+.tg-quote {
+  border-left: 2.5px solid var(--tg-quote-in-bar);
+  background: var(--tg-quote-in-bg);
+  padding: 4px 8px 5px;
+  border-radius: 6px;
+  margin-bottom: 5px;
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.tg-msg-row.is-out .tg-quote {
+  border-left-color: var(--tg-quote-out-bar);
+  background: var(--tg-quote-out-bg);
+}
+
+.tg-quote-author {
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--tg-quote-in-bar);
+  margin-bottom: 1px;
+}
+
+.tg-msg-row.is-out .tg-quote-author {
+  color: var(--tg-quote-out-bar);
+}
+
+.tg-quote-text {
+  color: rgba(0, 0, 0, 0.76);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tg-screen[data-theme="dark"] .tg-quote-text {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* ---------- Floating Liquid Glass Bottom Composer (matches d315-chat.png / d299 5.64s) ---------- */
+.tg-composer {
+  position: absolute;
+  bottom: 22px;
+  left: 11px;
+  right: 11px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  z-index: 30;
+}
+
+.tg-composer-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tg-icon-fg);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.tg-composer-btn svg {
+  width: 21px;
+  height: 21px;
+}
+
+.tg-composer-capsule {
+  flex: 1;
+  min-width: 0;
+  border-radius: 21px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tg-composer-reply {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 6px 12px;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.08);
+}
+
+.tg-composer-reply.is-open {
+  display: flex;
+}
+
+.tg-composer-reply-bar {
+  width: 2.5px;
+  align-self: stretch;
+  border-radius: 2px;
+  background: #007aff;
+  flex-shrink: 0;
+}
+
+.tg-composer-reply-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.tg-composer-reply-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #007aff;
+  line-height: 1.2;
+}
+
+.tg-composer-reply-text {
+  font-size: 12.5px;
+  color: rgba(0, 0, 0, 0.68);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+
+.tg-composer-reply-close {
+  width: 22px;
+  height: 22px;
+  border: none;
+  background: transparent;
+  color: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.tg-composer-reply-close svg {
+  width: 15px;
+  height: 15px;
+}
+
+.tg-composer-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 9px 0 15px;
+}
+
+/* Silky Apple/Telegram Text Wave Reveal overlay */
+.tg-wave-text {
+  position: absolute;
+  left: 15px;
+  right: 40px;
+  top: 0;
+  bottom: 0;
+  display: none;
+  align-items: center;
+  pointer-events: none;
+  font-family: var(--font-ios);
+  font-size: 16px;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--tg-text);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.tg-wave-text.is-active {
+  display: flex;
+}
+
+.tg-wave-char {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+.tg-composer-input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--tg-text);
+  font-family: var(--font-ios);
+  font-size: 16px;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  padding: 9px 0;
+}
+
+.tg-composer-input::placeholder {
+  color: var(--tg-placeholder);
+}
+
+.tg-composer-sticker {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(26, 26, 26, 0.72);
+  flex-shrink: 0;
+}
+
+.tg-screen[data-theme="dark"] .tg-composer-sticker {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.tg-composer-sticker svg {
+  width: 22px;
+  height: 22px;
+}
+
+.tg-send-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tg-icon-fg);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.24s ease, box-shadow 0.24s ease, color 0.2s ease, transform 0.34s var(--spring-ios);
+  will-change: transform, background-color;
+}
+
+.tg-send-btn.is-send {
+  background: #007aff !important;
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 6px 18px rgba(0, 122, 255, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  color: #ffffff !important;
+}
+
+.tg-send-btn.is-morph-pop {
+  animation: tgSendMorph 0.34s var(--spring-ios);
+}
+
+@keyframes tgSendMorph {
+  0% { transform: scale(0.78); }
+  55% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.tg-send-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Home Indicator */
+.tg-home-indicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 134px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--tg-home-indicator);
+  z-index: 40;
+  pointer-events: none;
+}
+
+/* ---------- Full-Screen Blur Backdrop + Floating Reactions Popup + Context Menu ---------- */
+.tg-blur-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(220, 232, 214, 0.24);
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 50;
+  will-change: opacity;
+}
+
+.tg-blur-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.tg-overlay-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 14px;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.tg-overlay-layer.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Lush Floating Liquid Glass Reactions Capsule (matches d297 3.35s) */
+.tg-reaction-bar-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  transform-origin: 28px bottom;
+}
+
+.tg-reaction-bar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 52px;
+  padding: 0 10px 0 12px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.78) 100%);
+  backdrop-filter: blur(28px) saturate(185%) brightness(1.06);
+  -webkit-backdrop-filter: blur(28px) saturate(185%) brightness(1.06);
+  border: 0.75px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1.2px 1px rgba(255, 255, 255, 1),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.5),
+    0 12px 34px rgba(18, 42, 24, 0.16),
+    0 2px 6px rgba(0, 0, 0, 0.06);
+  z-index: 2;
+}
+
+/* Telegram's signature two tiny tail droplets pointing to the pressed pill */
+.tg-rxn-tail-lg,
+.tg-rxn-tail-sm {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.86);
+  border: 0.75px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 12px rgba(18, 42, 24, 0.14);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tg-rxn-tail-lg {
+  width: 11px;
+  height: 11px;
+  bottom: -6px;
+  left: 34px;
+}
+
+.tg-rxn-tail-sm {
+  width: 6px;
+  height: 6px;
+  bottom: -12px;
+  left: 28px;
+}
+
+.tg-reaction-opt {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transform: scale(0.42) translateY(6px);
+  opacity: 0;
+  transition: transform 0.34s var(--spring-ios), opacity 0.22s ease;
+  transition-delay: calc(var(--i, 0) * 26ms);
+  will-change: transform, opacity;
+}
+
+.tg-overlay-layer.is-open .tg-reaction-opt {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.tg-overlay-layer.is-open .tg-reaction-opt.is-popped {
+  transition-delay: 0ms;
+  transform: scale(1.38) translateY(-5px);
+}
+
+.tg-reaction-more {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.065);
+  color: rgba(0, 0, 0, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 2px;
+  padding: 0;
+}
+
+.tg-reaction-more svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Floating Liquid Glass Context Menu (matches d315-menu.png) */
+.tg-context-menu {
+  width: 244px;
+  border-radius: 22px;
+  padding: 6px 0;
+  margin-top: 10px;
+  overflow: hidden;
+  transform-origin: right top;
+}
+
+.tg-context-header {
+  padding: 9px 16px 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.56);
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.09);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tg-context-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-ios);
+  font-size: 16px;
+  font-weight: 400;
+  color: #000000;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tg-context-item.is-active {
+  margin: 0 6px;
+  width: calc(100% - 12px);
+  padding: 11px 10px;
+  border-radius: 13px;
+  background: rgba(0, 0, 0, 0.068);
+}
+
+.tg-context-item.is-danger {
+  color: #ff3b30;
+}
+
+.tg-context-item svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.tg-context-sep {
+  height: 0.5px;
+  background: rgba(0, 0, 0, 0.09);
+  margin: 2px 16px;
+}
+
+/* ---------- Native iOS 26 / Telegram iOS Light Mode Profile ---------- */
+.tg-prof-view {
+  position: absolute;
+  inset: 0;
+  background: #f2f2f7;
+  color: #000000;
+  font-family: var(--font-ios);
+  display: flex;
+  flex-direction: column;
+  padding: 58px 16px 26px;
+}
+
+.tg-prof-topbar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  z-index: 12;
+}
+
+.tg-prof-glass-btn {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 0.75px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08), inset 0 0.5px 0 #ffffff;
+  color: #1c1c1e;
+  font-family: var(--font-ios);
+  font-size: 15px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tg-prof-glass-btn.is-circle {
+  width: 40px;
+  padding: 0;
+}
+
+.tg-prof-glass-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.tg-prof-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 4px 0 18px;
+}
+
+.tg-prof-avatar {
+  width: 98px;
+  height: 98px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  background: linear-gradient(150deg, #56a8ff 0%, #2472e0 100%);
+  box-shadow: 0 10px 26px rgba(36, 114, 224, 0.24);
+  margin-bottom: 12px;
+}
+
+.tg-prof-name {
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #000000;
+  line-height: 1.15;
+}
+
+.tg-prof-status {
+  font-size: 14px;
+  font-weight: 500;
+  color: #007aff;
+  margin-top: 3px;
+}
+
+.tg-prof-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tg-prof-action {
+  height: 60px;
+  border: none;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  color: #007aff;
+  font-family: var(--font-ios);
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.tg-prof-action svg {
+  width: 21px;
+  height: 21px;
+}
+
+.tg-prof-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 2px 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  margin-bottom: 14px;
+}
+
+.tg-prof-row {
+  padding: 11px 0;
+  border-bottom: 0.5px solid rgba(60, 60, 67, 0.12);
+}
+
+.tg-prof-row:last-child {
+  border-bottom: none;
+}
+
+.tg-prof-row-label {
+  font-size: 13px;
+  color: #8e8e93;
+  margin-bottom: 2px;
+}
+
+.tg-prof-row-value {
+  font-size: 16px;
+  color: #000000;
+  letter-spacing: -0.015em;
+}
+
+.tg-prof-row-value.is-accent {
+  color: #007aff;
+}

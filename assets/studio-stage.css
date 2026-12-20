@@ -1,0 +1,175 @@
+/* Studio Stage — Authentic t.me/designers presentation wrapper (Light Mode + Hollow Touch Ring) */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body.is-interactive {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(142deg, #e7d4fa 0%, #c8d7f9 50%, #8bc2f2 100%);
+  overflow: hidden;
+}
+
+body.is-interactive[data-theme="dark"] {
+  background: linear-gradient(155deg, #0b1428 0%, #0d1d3b 52%, #113060 100%);
+}
+
+body.is-studio {
+  overflow: hidden;
+  background: #c8d7f9;
+}
+
+.studio-stage {
+  position: relative;
+  width: 1080px;
+  height: 1080px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(142deg, #e7d4fa 0%, #c8d7f9 50%, #8bc2f2 100%);
+}
+
+.studio-stage[data-theme="dark"] {
+  background: linear-gradient(152deg, #090f24 0%, #0c234d 52%, #174c9c 100%);
+}
+
+.studio-stage[data-backdrop="electric"] {
+  background: linear-gradient(180deg, #030d29 0%, #0c55b8 58%, #35a8ff 100%);
+}
+
+.studio-stage[data-aspect="9:16"] {
+  width: 1080px;
+  height: 1920px;
+}
+
+/* Camera rig around the iPhone bezel */
+.studio-camera {
+  position: relative;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+/* Real iPhone 16 Pro hardware proportions:
+ * Razor-thin 3.5px silver-titanium outer rim + crisp 10px solid black glass bezel (matches d315 / d309)
+ */
+.studio-phone-frame {
+  position: relative;
+  padding: 3.5px;
+  border-radius: 65.5px;
+  background: linear-gradient(160deg, #eceef2 0%, #9fa5b0 28%, #d4d8e0 62%, #8c929e 100%);
+  box-shadow:
+    0 0 0 0.75px rgba(255, 255, 255, 0.72),
+    0 30px 68px rgba(34, 52, 92, 0.2),
+    0 10px 24px rgba(34, 52, 92, 0.12);
+  will-change: transform;
+}
+
+.studio-phone-bezel {
+  padding: 10px;
+  border-radius: 62px;
+  background: #07080a;
+  box-shadow: inset 0 0 0 0.75px rgba(255, 255, 255, 0.08);
+}
+
+.studio-phone-bezel .tg-screen {
+  border-radius: 52px;
+}
+
+.studio-stage[data-theme="dark"] .studio-phone-frame {
+  background: linear-gradient(160deg, #565c68 0%, #242830 34%, #3c424d 68%, #1e2128 100%);
+  box-shadow:
+    0 0 0 0.75px rgba(255, 255, 255, 0.2),
+    0 42px 96px rgba(0, 0, 0, 0.52),
+    0 12px 28px rgba(0, 0, 0, 0.34);
+}
+
+/* Subtle metallic side buttons */
+.studio-phone-frame::before {
+  content: "";
+  position: absolute;
+  left: -2.5px;
+  top: 192px;
+  width: 2.5px;
+  height: 52px;
+  border-radius: 2px 0 0 2px;
+  background: linear-gradient(180deg, #d8dce4, #9ca2ad);
+  box-shadow: 0 68px 0 #b0b6c1, 0 -46px 0 -0.2px #b8bec9;
+}
+
+.studio-phone-frame::after {
+  content: "";
+  position: absolute;
+  right: -2.5px;
+  top: 210px;
+  width: 2.5px;
+  height: 78px;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(180deg, #d8dce4, #9ca2ad);
+}
+
+.studio-stage[data-theme="dark"] .studio-phone-frame::before,
+.studio-stage[data-theme="dark"] .studio-phone-frame::after {
+  background: #3a404c;
+  box-shadow: none;
+}
+
+/* t.me/designers Signature Hollow Periwinkle Touch Ring
+ * 72px outer, 10px thick stroke, 100% transparent center so UI stays legible.
+ * Pops in on tap/grab, fades out cleanly on release — never glides unpressed.
+ */
+.studio-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 72px;
+  height: 72px;
+  margin-left: -36px;
+  margin-top: -36px;
+  border-radius: 50%;
+  background: transparent;
+  border: 10px solid rgba(154, 184, 240, 0.78);
+  box-shadow:
+    0 4px 18px rgba(105, 145, 224, 0.25),
+    inset 0 0 8px rgba(154, 184, 240, 0.22);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transform: translate3d(-200px, -200px, 0) scale(1);
+  will-change: transform, opacity;
+  box-sizing: border-box;
+}
+
+.studio-stage[data-theme="dark"] .studio-cursor {
+  border-color: rgba(224, 228, 236, 0.78);
+  box-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.35),
+    inset 0 0 8px rgba(255, 255, 255, 0.16);
+}
+
+/* Interactive hint strip (hidden in studio mode) */
+.interactive-hint {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-ios);
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(22, 34, 58, 0.62);
+  letter-spacing: -0.01em;
+  pointer-events: none;
+}
+
+body.is-interactive[data-theme="dark"] .interactive-hint {
+  color: rgba(235, 241, 250, 0.56);
+}
+
+body.is-studio .interactive-hint {
+  display: none;
+}
